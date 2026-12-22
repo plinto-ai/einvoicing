@@ -3,9 +3,11 @@ name: CI
 on:
   pull_request:
     branches:
-      - main
+      - dev
+      - dev-dist
   push:
-    branches: 'main'
+    branches:
+      - dev
     paths:
       - src/**
       - tests/**
