@@ -105,6 +105,9 @@ var UblReader = /** @class */ (function (_super) {
                     ignoreAttributes: false,
                     parseAttributeValue: true,
                     trimValues: true,
+                    // Without this, fast-xml-parser 5 leaves numeric character references
+                    // such as &#38; and &#248; undecoded.
+                    htmlEntities: true,
                     attributeValueProcessor: attributeValueProcessor,
                     tagValueProcessor: tagValueProcessor,
                 };

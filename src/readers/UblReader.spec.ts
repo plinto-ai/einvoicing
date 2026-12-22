@@ -2351,6 +2351,25 @@ describe('UblReader', () => {
     });
   });
 
+  describe('character references', () => {
+    test.each([
+      ['&amp;', '&'],
+      ['&#38;', '&'],
+      ['&#x26;', '&'],
+      ['&#39;', "'"],
+      ['&#60;', '<'],
+      ['&#248;', 'ø'],
+      ['&#xF8;', 'ø'],
+      ['&amp;#38;', '&#38;'],
+    ])('reads %s as %s', async (reference, character) => {
+      const result = await ublReader.read(
+        `<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"><cbc:BuyerReference>Hansen ${reference} Co</cbc:BuyerReference></Invoice>`,
+      );
+
+      expect(result.buyerReference).toBe(`Hansen ${character} Co`);
+    });
+  });
+
   test('periodFromXmlNode', async () => {
     expect(ublReader.periodFromXmlNode({})).toEqual({
       periodStart: undefined,
